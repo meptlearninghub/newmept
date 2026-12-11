@@ -171,7 +171,7 @@
 
   <script>
     /* ================================================================
-       CONFIG — from index.js
+       CONFIG
     ================================================================ */
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwVwCVFXrCh1KLFmFk-a_t7UhOzWjzSpbVM7ckL5tcdnr76DWpZpKmYMOXmn9SVKx8Vew/exec";
     const SECRET_TOKEN    = "MySecretToken123";
@@ -179,25 +179,37 @@
     const DEVICE_ID_KEY = 'mept_device_id';
     const SESSION_KEY   = 'mept_session';
     const DASHBOARD_URL = 'dashboard.html';
-    const LOGIN_URL     = 'login.html';
     const DEFAULT_EXPIRE_DAYS = 30;
+    const DEBUG = false;   // true လုပ်ရင် console log တွေ ထွက်မယ်
+
+    const log = (...a) => { if (DEBUG) console.log('[login]', ...a); };
 
     /* ================================================================
-       DEVICE ID
+       DEVICE ID — localStorage + cookie fallback
+       (in-app browser တွေမှာ localStorage ဖျက်ခံရတာကို ကာကွယ်)
     ================================================================ */
+    function getCookie(name) {
+      const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)'));
+      return m ? decodeURIComponent(m[1]) : null;
+    }
+    function setCookie(name, value, days) {
+      document.cookie = name + '=' + encodeURIComponent(value) +
+        '; max-age=' + (days * 86400) + '; path=/; SameSite=Lax';
+    }
     function getDeviceId() {
-      let deviceId = localStorage.getItem(DEVICE_ID_KEY);
-      if (!deviceId) {
-        deviceId = 'DEV-' + Math.random().toString(36).substring(2, 15) + '-' + Date.now();
-        localStorage.setItem(DEVICE_ID_KEY, deviceId);
+      let id = localStorage.getItem(DEVICE_ID_KEY) || getCookie(DEVICE_ID_KEY);
+      if (!id) {
+        id = 'DEV-' + Math.random().toString(36).slice(2, 15) + '-' + Date.now();
       }
-      return deviceId;
+      localStorage.setItem(DEVICE_ID_KEY, id);
+      setCookie(DEVICE_ID_KEY, id, 365);
+      return id;
     }
     const DEVICE_ID = getDeviceId();
     document.getElementById('deviceIdDisplay').textContent = DEVICE_ID;
 
     /* ================================================================
-       SESSION HELPERS
+       SESSION HELPERS — consistent logic
     ================================================================ */
     function getSession() {
       try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
@@ -207,53 +219,64 @@
       localStorage.setItem(SESSION_KEY, JSON.stringify(s));
       localStorage.setItem('isLoggedIn', 'true');
       localStorage.setItem('currentUser', s.username);
+      localStorage.setItem('mept_last_activity', String(Date.now()));
+      localStorage.setItem('mept_last_verify', String(Date.now()));
+    }
+    function clearAuth() {
+      [SESSION_KEY, 'isLoggedIn', 'currentUser',
+       'mept_last_activity', 'mept_last_verify']
+        .forEach(k => localStorage.removeItem(k));
     }
     function sessionExpired(s) {
       if (!s) return true;
-      if (!s.expireAt) return false;
+      if (!s.expireAt) return true;           // expireAt မရှိ = မမှန်
       const t = Date.parse(s.expireAt);
-      if (isNaN(t)) return false;
+      if (isNaN(t)) return true;
       return Date.now() >= t;
     }
     function getActiveSession() {
       const s = getSession();
-      if (s && s.username) {
-        if (sessionExpired(s)) return null;
-        return s;
-      }
-      if (localStorage.getItem('isLoggedIn') === 'true') {
-        return {
-          username: localStorage.getItem('currentUser') || 'Seafarer',
-          expireAt: null, legacy: true
-        };
-      }
-      return null;
+      if (!s || !s.username) return null;
+      if (sessionExpired(s)) { clearAuth(); return null; }
+      return s;
     }
 
     /* ================================================================
-       EXPIRY PARSER
+       EXPIRY PARSER — Sheets serial, Unix ts, ISO, DD/MM/YYYY အားလုံး
     ================================================================ */
     function normalizeExpiry(raw, baseISO) {
       const base = Date.parse(baseISO) || Date.now();
       const fallback = new Date(base + DEFAULT_EXPIRE_DAYS * 86400000).toISOString();
       if (raw === null || raw === undefined || raw === '') return fallback;
 
+      const num = Number(raw);
+
+      // Google Sheets / Excel serial number (1954–2064 ခန့်)
+      if (!isNaN(num) && num > 20000 && num < 80000) {
+        const ms = Date.UTC(1899, 11, 30) + Math.round(num) * 86400000;
+        return new Date(ms).toISOString();
+      }
+
+      // Unix timestamp (seconds or ms)
       if (typeof raw === 'number' || /^\d{10,13}$/.test(String(raw).trim())) {
-        let n = Number(raw);
+        let n = num;
         if (n < 1e12) n *= 1000;
         const d = new Date(n);
         return isNaN(d) ? fallback : d.toISOString();
       }
+
       const str = String(raw).trim();
       let m = str.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/);
       if (m) return new Date(+m[1], +m[2] - 1, +m[3], 23, 59, 59, 999).toISOString();
       m = str.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/);
       if (m) return new Date(+m[3], +m[2] - 1, +m[1], 23, 59, 59, 999).toISOString();
+
       const t = Date.parse(str);
       return isNaN(t) ? fallback : new Date(t).toISOString();
     }
     function extractExpiry(data, loginAtISO) {
-      const src = (data && typeof data.data === 'object' && data.data !== null) ? data.data : (data || {});
+      const src = (data && typeof data.data === 'object' && data.data !== null)
+        ? data.data : (data || {});
       const raw =
         src.expireDate   ?? src.expiryDate ?? src.expiredAt  ?? src.expired_at ??
         src.expire_at    ?? src.expiry     ?? src.exp        ?? src.expireAt   ??
@@ -323,6 +346,7 @@
         if (!response.ok) throw new Error('HTTP ' + response.status);
 
         const data = await response.json();
+        log('server raw =', data);
         setLoading(false);
 
         if (data.success === true) {
@@ -334,15 +358,17 @@
             loginAt: loginAtISO,
             expireAt: extractExpiry(data, loginAtISO)
           };
+          log('computed expireAt =', session.expireAt,
+              '| now =', new Date().toISOString());
 
           if (sessionExpired(session)) {
             showError('❌ ဤ Key ၏ သက်တမ်း ကုန်ဆုံးသွားပါပြီ။ Key အသစ် ပြန်ယူပါ။');
+            log('REJECTED: session considered expired at login');
             return;
           }
 
           saveSession(session);
-          localStorage.setItem('mept_last_activity', String(Date.now()));
-          localStorage.setItem('mept_last_verify', String(Date.now()));
+          log('session saved =', session);
 
           const expStr = new Date(session.expireAt).toLocaleDateString('en-GB',
             { day: '2-digit', month: 'short', year: 'numeric' });
@@ -360,12 +386,20 @@
     }
 
     /* ================================================================
-       ⚠️ AUTO-REDIRECT — session ရှိမှသာ dashboard ကို ပို့မည်
-       (session မရှိလျှင် ဒီ login page မှာပဲ နေမည်)
+       AUTO-REDIRECT — session တရားဝင်ရှိမှသာ dashboard ကို ပို့မယ်
+       ?force=1 ပါရင် မပို့ဘူး (account ပြောင်းချင်ရင် သုံး)
     ================================================================ */
     (function checkExistingSession() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('force') === '1') {
+        log('force mode — auto-redirect skipped');
+        return;
+      }
       const active = getActiveSession();
-      if (!active) return;   // 👈 login မဝင်ရင် ဒီမှာပဲ နေ
+      if (!active) {
+        log('no active session — staying on login');
+        return;
+      }
       showSuccess('✅ သင်သည် Login ဝင်ပြီးသား ဖြစ်ပါသည်။ Dashboard သို့ ပို့နေသည်...');
       setTimeout(() => { window.location.href = DASHBOARD_URL; }, 600);
     })();
