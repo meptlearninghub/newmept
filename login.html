@@ -180,13 +180,12 @@
     const SESSION_KEY   = 'mept_session';
     const DASHBOARD_URL = 'dashboard.html';
     const DEFAULT_EXPIRE_DAYS = 30;
-    const DEBUG = false;   // true လုပ်ရင် console log တွေ ထွက်မယ်
+    const DEBUG = false;
 
     const log = (...a) => { if (DEBUG) console.log('[login]', ...a); };
 
     /* ================================================================
-       DEVICE ID — localStorage + cookie fallback
-       (in-app browser တွေမှာ localStorage ဖျက်ခံရတာကို ကာကွယ်)
+       DEVICE ID
     ================================================================ */
     function getCookie(name) {
       const m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)'));
@@ -209,7 +208,7 @@
     document.getElementById('deviceIdDisplay').textContent = DEVICE_ID;
 
     /* ================================================================
-       SESSION HELPERS — consistent logic
+       SESSION HELPERS
     ================================================================ */
     function getSession() {
       try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
@@ -224,12 +223,13 @@
     }
     function clearAuth() {
       [SESSION_KEY, 'isLoggedIn', 'currentUser',
-       'mept_last_activity', 'mept_last_verify']
+       'mept_last_activity', 'mept_last_verify',
+       'mept_user', 'mept_username', 'username']
         .forEach(k => localStorage.removeItem(k));
     }
     function sessionExpired(s) {
       if (!s) return true;
-      if (!s.expireAt) return true;           // expireAt မရှိ = မမှန်
+      if (!s.expireAt) return true;
       const t = Date.parse(s.expireAt);
       if (isNaN(t)) return true;
       return Date.now() >= t;
@@ -242,7 +242,7 @@
     }
 
     /* ================================================================
-       EXPIRY PARSER — Sheets serial, Unix ts, ISO, DD/MM/YYYY အားလုံး
+       EXPIRY PARSER
     ================================================================ */
     function normalizeExpiry(raw, baseISO) {
       const base = Date.parse(baseISO) || Date.now();
@@ -251,13 +251,10 @@
 
       const num = Number(raw);
 
-      // Google Sheets / Excel serial number (1954–2064 ခန့်)
       if (!isNaN(num) && num > 20000 && num < 80000) {
         const ms = Date.UTC(1899, 11, 30) + Math.round(num) * 86400000;
         return new Date(ms).toISOString();
       }
-
-      // Unix timestamp (seconds or ms)
       if (typeof raw === 'number' || /^\d{10,13}$/.test(String(raw).trim())) {
         let n = num;
         if (n < 1e12) n *= 1000;
@@ -358,12 +355,10 @@
             loginAt: loginAtISO,
             expireAt: extractExpiry(data, loginAtISO)
           };
-          log('computed expireAt =', session.expireAt,
-              '| now =', new Date().toISOString());
+          log('computed expireAt =', session.expireAt);
 
           if (sessionExpired(session)) {
             showError('❌ ဤ Key ၏ သက်တမ်း ကုန်ဆုံးသွားပါပြီ။ Key အသစ် ပြန်ယူပါ။');
-            log('REJECTED: session considered expired at login');
             return;
           }
 
@@ -386,20 +381,40 @@
     }
 
     /* ================================================================
-       AUTO-REDIRECT — session တရားဝင်ရှိမှသာ dashboard ကို ပို့မယ်
-       ?force=1 ပါရင် မပို့ဘူး (account ပြောင်းချင်ရင် သုံး)
+       LOGOUT MESSAGE — dashboard မှ ?logout=1 ဖြင့် ပြန်လာရင်
+    ================================================================ */
+    (function showLogoutMessage() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('logout') === '1') {
+        showSuccess('✅ Logout အောင်မြင်ပါသည်။ ပြန်ဝင်ရန် Key ထည့်ပါ။');
+        // Clean URL (so refresh doesn't re-show)
+        window.history.replaceState({}, '', 'login.html');
+      }
+    })();
+
+    /* ================================================================
+       AUTO-REDIRECT — valid session ရှိမှ dashboard ကို ပို့
+       ?force=1 ပါရင် မပို့ (account ပြောင်းချင်ရင်)
     ================================================================ */
     (function checkExistingSession() {
       const params = new URLSearchParams(window.location.search);
+
+      // Logout ဖြစ်ပြီးလာတာဆိုရင် auto-redirect မ run
+      if (params.get('logout') === '1') {
+        log('logout mode — auto-redirect skipped');
+        return;
+      }
       if (params.get('force') === '1') {
         log('force mode — auto-redirect skipped');
         return;
       }
+
       const active = getActiveSession();
       if (!active) {
         log('no active session — staying on login');
         return;
       }
+
       showSuccess('✅ သင်သည် Login ဝင်ပြီးသား ဖြစ်ပါသည်။ Dashboard သို့ ပို့နေသည်...');
       setTimeout(() => { window.location.href = DASHBOARD_URL; }, 600);
     })();
