@@ -3,173 +3,130 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1428">
+<meta name="theme-color" content="#071c35">
 <title>MEPT Master Asia | Maritime English Self-Study</title>
 <meta name="description" content="Independent Maritime English Self-Study and MEPT Preparation Platform for Myanmar Seafarers — MEPT Master Asia.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
-   THEME TOKENS
+   THEME TOKENS — Inspired by mepthub.com
 ========================================================= */
 :root{
-  --navy-900:#060d1c;
-  --navy-800:#0b1428;
-  --navy-700:#101b35;
-  --navy-600:#16244a;
-  --gold:#ffc94d;
-  --gold-deep:#f0a800;
-  --teal:#4fd1c5;
-  --sky:#38bdf8;
-  --coral:#ff7a59;
-  --green:#4cd67a;
-  --text:#f6f9ff;
-  --muted:#9aa9c7;
-  --soft:#b9c6e0;
-  --line:rgba(255,255,255,.09);
-  --card:rgba(255,255,255,.04);
-  --radius-lg:26px;
-  --radius-md:16px;
+  --navy:#071c35;
+  --navy-light:#102f50;
+  --blue:#1677c8;
+  --cyan:#35b9e9;
+  --text:#172b43;
+  --muted:#64748b;
+  --light:#f5f8fc;
+  --white:#ffffff;
+  --border:#e5ebf2;
+  --shadow:0 12px 35px rgba(7,28,53,.07);
+  --radius-lg:20px;
+  --radius-md:14px;
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
+html{scroll-behavior:smooth;scroll-padding-top:85px;}
 body{
-  font-family:"Poppins","Padauk","Myanmar Text","Noto Sans Myanmar",
-              system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-family:'Inter','Noto Sans Myanmar',sans-serif;
   color:var(--text);
-  background:var(--navy-900);
+  background:var(--white);
   line-height:1.7;
-  overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
 }
-
-/* =========================================================
-   ANIMATED BACKGROUND — Aurora + Grid
-========================================================= */
-.bg-layer{
-  position:fixed; inset:0; z-index:0;
-  pointer-events:none; overflow:hidden;
-}
-.bg-layer::before{
-  content:""; position:absolute; inset:0;
-  background:
-    radial-gradient(circle at 15% 15%, rgba(79,209,197,.12), transparent 45%),
-    radial-gradient(circle at 85% 85%, rgba(255,201,77,.12), transparent 45%),
-    linear-gradient(160deg,var(--navy-900),var(--navy-800) 45%,#0d1830);
-}
-.bg-layer::after{
-  content:""; position:absolute; inset:0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
-  background-size:68px 68px;
-  -webkit-mask-image:radial-gradient(ellipse at 50% 20%, #000 30%, transparent 75%);
-  mask-image:radial-gradient(ellipse at 50% 20%, #000 30%, transparent 75%);
-}
-.orb{
-  position:absolute; border-radius:50%;
-  filter:blur(130px); opacity:.55;
-}
-.orb-1{width:600px;height:600px;background:#1d4ed8;top:-240px;left:-200px;animation:orbFloat1 22s ease-in-out infinite;}
-.orb-2{width:560px;height:560px;background:#0891b2;bottom:-240px;right:-200px;animation:orbFloat2 26s ease-in-out infinite;}
-.orb-3{width:380px;height:380px;background:#7c3aed;top:40%;left:60%;opacity:.3;animation:orbFloat3 30s ease-in-out infinite;}
-.orb-4{width:320px;height:320px;background:#f59e0b;bottom:20%;left:10%;opacity:.18;animation:orbFloat1 28s ease-in-out infinite reverse;}
-@keyframes orbFloat1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(70px,60px) scale(1.12);}}
-@keyframes orbFloat2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-60px,-70px) scale(1.1);}}
-@keyframes orbFloat3{0%,100%{transform:translate(0,0) rotate(0);}33%{transform:translate(-40px,50px) rotate(120deg);}66%{transform:translate(50px,-30px) rotate(240deg);}}
+a{text-decoration:none;color:inherit;}
+button,a{-webkit-tap-highlight-color:transparent;}
 
 /* =========================================================
    CONTAINER
 ========================================================= */
 .container{
-  max-width:1200px;
+  max-width:1250px;
   margin:0 auto;
-  padding:0 22px;
-  position:relative;
-  z-index:2;
+  padding:0 25px;
 }
 
 /* =========================================================
-   NAVIGATION
+   NAVBAR
 ========================================================= */
 .navbar{
-  position:sticky; top:0; z-index:50;
-  padding:16px 0;
-  background:rgba(6,13,28,.75);
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
+  width:100%;
+  background:rgba(255,255,255,.96);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:1000;
+  backdrop-filter:blur(15px);
 }
 .nav-inner{
-  display:flex; align-items:center; justify-content:space-between;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
   gap:20px;
+  padding:15px 25px;
+  max-width:1250px;
+  margin:auto;
 }
 .logo{
-  display:flex; align-items:center; gap:12px;
-  text-decoration:none; color:var(--text);
+  display:flex;
+  align-items:center;
+  gap:11px;
+  color:var(--navy);
 }
 .logo-mark{
-  width:46px; height:46px;
-  border-radius:14px;
-  display:grid; place-items:center;
-  font-size:1.4rem;
-  background:linear-gradient(135deg,var(--gold),var(--gold-deep));
-  box-shadow:0 10px 28px rgba(255,201,77,.35);
-  animation:markPulse 3s ease-in-out infinite;
-}
-@keyframes markPulse{
-  0%,100%{box-shadow:0 10px 28px rgba(255,201,77,.3);}
-  50%{box-shadow:0 10px 34px rgba(255,201,77,.6);}
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  background:var(--navy);
+  color:white;
+  border-radius:12px;
+  font-size:24px;
 }
 .logo-copy strong{
   display:block;
-  font-size:.95rem;
-  font-weight:800;
-  letter-spacing:.06em;
+  font-size:15px;
+  font-weight:900;
+  letter-spacing:.5px;
 }
 .logo-copy small{
   display:block;
-  font-size:.62rem;
+  font-size:11px;
   color:var(--muted);
-  letter-spacing:.2em;
-  text-transform:uppercase;
-  font-weight:600;
-  margin-top:2px;
 }
-
 .nav-links{
-  display:flex; align-items:center; gap:6px;
+  display:flex;
+  align-items:center;
+  gap:30px;
   list-style:none;
 }
 .nav-links a{
-  padding:10px 16px;
-  font-size:.85rem;
+  color:#46566a;
+  font-size:13px;
   font-weight:600;
-  color:var(--soft);
-  text-decoration:none;
-  border-radius:100px;
-  transition:.25s ease;
+  transition:.25s;
 }
-.nav-links a:hover{color:#fff;background:rgba(255,255,255,.06);}
+.nav-links a:hover{color:var(--blue);}
 .nav-login{
-  background:linear-gradient(135deg,var(--gold),var(--gold-deep)) !important;
-  color:#0b1428 !important;
-  font-weight:800 !important;
-  box-shadow:0 8px 24px rgba(255,201,77,.3);
+  background:var(--navy);
+  color:white;
+  padding:11px 23px;
+  border-radius:8px;
 }
 .nav-login:hover{
-  transform:translateY(-2px);
-  box-shadow:0 14px 32px rgba(255,201,77,.45);
+  background:var(--blue);
+  color:white !important;
 }
-.nav-login span{margin-left:4px;}
-
 .mobile-toggle{
   display:none;
   background:transparent;
-  border:1px solid var(--line);
-  color:#fff;
-  width:42px; height:42px;
-  border-radius:12px;
+  border:1px solid var(--border);
+  color:var(--navy);
+  width:42px;
+  height:42px;
+  border-radius:10px;
   font-size:1.1rem;
   cursor:pointer;
 }
@@ -179,321 +136,209 @@ body{
 ========================================================= */
 .hero{
   position:relative;
-  padding:90px 0 100px;
-  z-index:2;
-  overflow:hidden;
-}
-.hero::before{
-  content:"⚓";
-  position:absolute;
-  font-size:34rem;
-  opacity:.02;
-  right:-8rem;
-  top:-6rem;
-  z-index:0;
-  line-height:1;
-  pointer-events:none;
-}
-.hero-inner{
-  display:grid;
-  grid-template-columns:1.15fr 1fr;
-  align-items:center;
-  gap:60px;
-  position:relative;
-  z-index:2;
-}
-
-.hero-badge{
-  display:inline-flex; align-items:center; gap:10px;
-  padding:8px 18px;
-  margin-bottom:26px;
-  font-size:.7rem;
-  font-weight:700;
-  letter-spacing:.16em;
-  color:var(--gold);
-  background:rgba(255,201,77,.08);
-  border:1px solid rgba(255,201,77,.28);
-  border-radius:100px;
-}
-.status-dot{
-  width:8px; height:8px;
-  border-radius:50%;
-  background:var(--teal);
-  box-shadow:0 0 0 0 rgba(79,209,197,.7);
-  animation:pulse 1.8s infinite;
-}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(79,209,197,0);}100%{box-shadow:0 0 0 0 rgba(79,209,197,0);}}
-
-.hero h1{
-  font-size:clamp(2rem,4.5vw,3.4rem);
-  font-weight:900;
-  letter-spacing:-.02em;
-  line-height:1.18;
-  margin-bottom:22px;
-}
-.hero h1 .accent{
-  background:linear-gradient(120deg,var(--sky),var(--teal),var(--gold));
-  background-size:200% auto;
-  -webkit-background-clip:text; background-clip:text;
-  -webkit-text-fill-color:transparent;
-  animation:gradientShift 6s ease infinite;
-}
-@keyframes gradientShift{
-  0%,100%{background-position:0% center;}
-  50%{background-position:100% center;}
-}
-
-.hero-description{
-  font-size:1rem;
-  line-height:1.9;
-  color:var(--soft);
-  max-width:560px;
-  margin-bottom:34px;
-}
-
-.hero-buttons{
-  display:flex; gap:14px; flex-wrap:wrap;
-  margin-bottom:44px;
-}
-.btn{
-  display:inline-flex; align-items:center; gap:10px;
-  padding:15px 28px;
-  font-family:inherit;
-  font-size:.95rem;
-  font-weight:800;
-  text-decoration:none;
-  border-radius:14px;
-  transition:.25s ease;
-  cursor:pointer;
-  border:none;
-  letter-spacing:.01em;
-}
-.btn-primary{
-  color:#0b1428;
-  background:linear-gradient(135deg,var(--gold),var(--gold-deep));
-  box-shadow:0 12px 30px rgba(255,201,77,.28);
-}
-.btn-primary:hover{
-  transform:translateY(-3px);
-  box-shadow:0 20px 40px rgba(255,201,77,.45);
-}
-.btn-outline{
-  color:var(--text);
-  background:rgba(255,255,255,.05);
-  border:1px solid rgba(255,255,255,.15);
-}
-.btn-outline:hover{
-  background:rgba(255,255,255,.1);
-  border-color:rgba(255,201,77,.5);
-  transform:translateY(-3px);
-}
-
-.hero-trust{
-  display:flex; gap:36px; flex-wrap:wrap;
-}
-.trust-item strong{
-  display:block;
-  font-size:1.6rem;
-  font-weight:900;
-  background:linear-gradient(135deg,var(--gold),var(--sky));
-  -webkit-background-clip:text; background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-.trust-item span{
-  display:block;
-  font-size:.75rem;
-  color:var(--muted);
-  letter-spacing:.06em;
-  margin-top:2px;
-}
-
-/* HERO VISUAL */
-.hero-visual{
-  position:relative;
-  aspect-ratio:1/1;
-  display:grid;
-  place-items:center;
-}
-.compass-card{
-  width:100%;
-  max-width:440px;
-  aspect-ratio:1/1;
-  border-radius:32px;
-  background:
-    radial-gradient(circle at 30% 30%, rgba(255,201,77,.15), transparent 55%),
-    radial-gradient(circle at 70% 70%, rgba(79,209,197,.15), transparent 55%),
-    linear-gradient(165deg,rgba(28,44,84,.9),rgba(12,22,44,.98));
-  border:1px solid rgba(255,255,255,.1);
-  box-shadow:
-    0 40px 90px rgba(0,0,0,.5),
-    inset 0 1px 0 rgba(255,255,255,.08);
-  position:relative;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-}
-.compass-card::before,
-.compass-card::after{
-  content:"";
-  position:absolute;
-  border-radius:50%;
-  border:1px dashed rgba(255,201,77,.25);
-  animation:rotateSlow 40s linear infinite;
-}
-.compass-card::before{width:75%;height:75%;}
-.compass-card::after{width:55%;height:55%;animation-duration:30s;animation-direction:reverse;border-color:rgba(79,209,197,.25);}
-@keyframes rotateSlow{to{transform:rotate(360deg);}}
-
-.compass-center{
-  position:relative;
-  text-align:center;
-  z-index:2;
-}
-.compass-center .anchor{
-  font-size:5rem;
-  line-height:1;
-  display:block;
-  margin-bottom:8px;
-  filter:drop-shadow(0 8px 20px rgba(255,201,77,.4));
-  animation:anchorFloat 4s ease-in-out infinite;
-}
-@keyframes anchorFloat{
-  0%,100%{transform:translateY(0) rotate(-3deg);}
-  50%{transform:translateY(-10px) rotate(3deg);}
-}
-.compass-center .brand-line{
-  font-size:.72rem;
-  letter-spacing:.32em;
-  color:var(--gold);
-  font-weight:700;
-  text-transform:uppercase;
-}
-.compass-center .brand-name{
-  font-size:1.15rem;
-  font-weight:800;
-  letter-spacing:.14em;
-  margin-top:6px;
-}
-
-.floating-chip{
-  position:absolute;
-  padding:12px 18px;
-  background:rgba(20,32,60,.85);
-  border:1px solid rgba(255,255,255,.12);
-  border-radius:14px;
-  font-size:.78rem;
-  font-weight:700;
-  color:var(--soft);
+  min-height:680px;
   display:flex;
   align-items:center;
-  gap:10px;
-  box-shadow:0 15px 40px rgba(0,0,0,.4);
-  backdrop-filter:blur(10px);
-  z-index:3;
+  overflow:hidden;
+  color:white;
+  background:
+    linear-gradient(110deg, rgba(4,20,40,.97), rgba(8,43,76,.90), rgba(9,73,111,.72)),
+    url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2000&q=85');
+  background-size:cover;
+  background-position:center;
 }
-.floating-chip i{font-size:1.1rem;color:var(--gold);}
-.chip-top{top:8%;left:-12%;animation:floatChip 6s ease-in-out infinite;}
-.chip-bottom{bottom:8%;right:-12%;animation:floatChip 6s ease-in-out infinite 3s;}
-@keyframes floatChip{
-  0%,100%{transform:translateY(0);}
-  50%{transform:translateY(-14px);}
+.hero::after{
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:50%;
+  right:-120px;
+  top:40px;
+  box-shadow:0 0 0 70px rgba(255,255,255,.025),0 0 0 140px rgba(255,255,255,.02);
+}
+.hero-inner{
+  position:relative;
+  z-index:2;
+  max-width:1250px;
+  width:100%;
+  margin:auto;
+  padding:90px 25px;
+}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.09);
+  padding:9px 17px;
+  border-radius:30px;
+  font-size:11px;
+  letter-spacing:1.1px;
+  font-weight:700;
+  margin-bottom:30px;
+}
+.status-dot{
+  width:8px;
+  height:8px;
+  background:#4ee3b1;
+  border-radius:50%;
+  box-shadow:0 0 10px #4ee3b1;
+}
+.hero h1{
+  max-width:900px;
+  font-size:clamp(34px,5.3vw,65px);
+  line-height:1.2;
+  font-weight:900;
+  letter-spacing:-2px;
+  margin-bottom:25px;
+}
+.hero h1 span{color:#53c8f4;}
+.hero-description{
+  max-width:690px;
+  font-size:16px;
+  line-height:2;
+  color:#d2e0ef;
+  margin-bottom:35px;
+}
+.hero-buttons{
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+  padding:15px 27px;
+  border-radius:9px;
+  font-size:14px;
+  font-weight:700;
+  transition:.3s;
+  border:none;
+  cursor:pointer;
+}
+.btn-primary{
+  background:#1687d5;
+  color:white;
+  box-shadow:0 8px 22px rgba(22,135,213,.3);
+}
+.btn-primary:hover{
+  background:#30a9ec;
+  transform:translateY(-3px);
+}
+.btn-outline{
+  border:1px solid rgba(255,255,255,.45);
+  color:white;
+  background:rgba(255,255,255,.06);
+}
+.btn-outline:hover{
+  background:white;
+  color:var(--navy);
+}
+.hero-trust{
+  display:flex;
+  gap:55px;
+  margin-top:65px;
+}
+.trust-item{display:flex;flex-direction:column;}
+.trust-item strong{
+  font-size:27px;
+  color:white;
+  font-weight:800;
+}
+.trust-item span{
+  font-size:12px;
+  color:#b9cbdc;
 }
 
 /* =========================================================
    NOTICE
 ========================================================= */
 .notice{
-  padding:10px 0 50px;
-  position:relative;z-index:2;
+  background:#fff9e9;
+  border-bottom:1px solid #f5e7bd;
 }
 .notice-inner{
-  display:flex; gap:20px;
-  padding:22px 26px;
-  background:rgba(56,189,248,.06);
-  border:1px solid rgba(56,189,248,.22);
-  border-left:4px solid var(--sky);
-  border-radius:var(--radius-md);
+  max-width:1150px;
+  margin:auto;
+  padding:32px 25px;
+  display:flex;
   align-items:flex-start;
+  gap:22px;
 }
-.notice-inner .notice-icon{
-  width:42px; height:42px;
-  display:grid; place-items:center;
-  background:rgba(56,189,248,.15);
-  border-radius:12px;
-  color:var(--sky);
-  font-size:1.15rem;
-  font-weight:800;
+.notice-icon{
+  width:45px;
+  height:45px;
   flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:#ffedbd;
+  color:#9b6c00;
+  font-size:25px;
 }
-.notice-inner .notice-label{
-  display:block;
-  font-size:.65rem;
+.notice-label{
+  color:#a47712;
+  font-size:10px;
   font-weight:800;
-  letter-spacing:.18em;
-  color:var(--sky);
-  margin-bottom:6px;
+  letter-spacing:1.5px;
 }
-.notice-inner h3{
-  font-size:1.05rem;
-  font-weight:800;
-  margin-bottom:6px;
+.notice-content h3{
+  color:#60470a;
+  font-size:17px;
+  margin:4px 0 7px;
 }
-.notice-inner p{
-  font-size:.85rem;
-  line-height:1.75;
-  color:var(--soft);
+.notice-content p{
+  color:#7a5f1a;
+  font-size:13px;
+  line-height:1.8;
 }
-.notice-inner .notice-link{
+.notice-link{
   display:inline-block;
   margin-top:10px;
-  font-size:.8rem;
+  font-size:12px;
   font-weight:700;
-  color:var(--gold);
-  text-decoration:none;
+  color:#a47712;
+  text-decoration:underline;
 }
-.notice-inner .notice-link:hover{text-decoration:underline;}
 
 /* =========================================================
    SECTION HEADER
 ========================================================= */
 .section{
-  padding:70px 0;
-  position:relative;z-index:2;
+  padding:105px 25px;
+  max-width:1250px;
+  margin:auto;
 }
 .section-head{
   text-align:center;
-  max-width:640px;
-  margin:0 auto 50px;
+  max-width:720px;
+  margin:0 auto 55px;
 }
 .section-label{
   display:inline-block;
-  font-size:.68rem;
+  color:#1687d5;
+  font-size:11px;
   font-weight:800;
-  letter-spacing:.22em;
-  color:var(--gold);
-  text-transform:uppercase;
-  margin-bottom:14px;
-  padding:6px 14px;
-  border:1px solid rgba(255,201,77,.28);
-  background:rgba(255,201,77,.06);
-  border-radius:100px;
+  letter-spacing:2px;
+  margin-bottom:16px;
 }
 .section-head h2{
-  font-size:clamp(1.6rem,3.2vw,2.4rem);
+  color:var(--navy);
+  font-size:clamp(29px,4vw,43px);
+  line-height:1.3;
   font-weight:900;
-  letter-spacing:-.02em;
-  line-height:1.25;
-  margin-bottom:14px;
+  letter-spacing:-1px;
 }
-.section-head h2 span{
-  background:linear-gradient(120deg,var(--sky),var(--teal));
-  -webkit-background-clip:text; background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
+.section-head h2 span{color:#1687d5;}
 .section-head p{
-  font-size:.92rem;
-  color:var(--soft);
-  line-height:1.8;
+  color:var(--muted);
+  font-size:14px;
+  margin-top:18px;
+  line-height:1.9;
 }
 
 /* =========================================================
@@ -501,425 +346,324 @@ body{
 ========================================================= */
 .feature-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns:repeat(4,1fr);
   gap:20px;
 }
 .feature-card{
-  position:relative;
-  display:block;
-  padding:28px 24px;
-  background:linear-gradient(165deg,rgba(28,44,84,.6),rgba(12,22,44,.85));
-  border:1px solid var(--line);
-  border-radius:var(--radius-md);
+  padding:27px 23px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  min-height:275px;
+  display:flex;
+  flex-direction:column;
+  transition:.3s;
   text-decoration:none;
   color:var(--text);
-  transition:.3s cubic-bezier(.2,.8,.2,1);
-  overflow:hidden;
-}
-.feature-card::after{
-  content:"";
-  position:absolute; inset:0;
-  background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,.04),transparent 60%);
-  opacity:0;
-  transition:.4s;
-  pointer-events:none;
 }
 .feature-card:hover{
-  transform:translateY(-6px);
-  border-color:rgba(255,201,77,.4);
-  box-shadow:0 28px 60px -20px rgba(255,201,77,.25);
-  background:linear-gradient(165deg,rgba(28,44,84,.75),rgba(12,22,44,.95));
+  transform:translateY(-7px);
+  border-color:#9bd7f7;
+  box-shadow:var(--shadow);
 }
-.feature-card:hover::after{opacity:1;}
-
 .feature-icon{
-  width:56px; height:56px;
-  display:grid; place-items:center;
-  font-size:1.5rem;
-  border-radius:16px;
-  margin-bottom:18px;
-  transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  width:52px;
+  height:52px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  font-size:25px;
+  margin-bottom:20px;
 }
-.feature-card:hover .feature-icon{
-  transform:scale(1.1) rotate(-6deg);
-}
-.icon-navy{background:rgba(255,201,77,.14);}
-.icon-blue{background:rgba(90,150,255,.14);}
-.icon-cyan{background:rgba(79,209,197,.14);}
-.icon-orange{background:rgba(255,160,80,.14);}
-.icon-purple{background:rgba(140,120,255,.14);}
-.icon-green{background:rgba(76,214,122,.14);}
-.icon-red{background:rgba(255,92,92,.14);}
-.icon-gold{background:rgba(255,201,77,.18);}
-
+.icon-navy{background:#e8eef8;}
+.icon-blue{background:#e4f1ff;}
+.icon-cyan{background:#e2f8ff;}
+.icon-orange{background:#fff0e3;}
+.icon-purple{background:#f1eaff;}
+.icon-green{background:#e5f8ee;}
+.icon-red{background:#ffeded;}
+.icon-gold{background:#fff6d9;}
 .feature-tag{
-  display:inline-block;
-  font-size:.62rem;
+  color:#1687d5;
+  font-size:9px;
   font-weight:800;
-  letter-spacing:.16em;
-  color:var(--muted);
-  text-transform:uppercase;
-  margin-bottom:8px;
+  letter-spacing:1.2px;
 }
 .feature-card h3{
-  font-size:1.1rem;
+  color:var(--navy);
+  font-size:16px;
   font-weight:800;
-  margin-bottom:10px;
-  line-height:1.35;
+  margin:7px 0 10px;
 }
 .feature-card p{
-  font-size:.86rem;
-  color:var(--soft);
-  line-height:1.7;
-  margin-bottom:16px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
 }
 .card-link{
-  display:inline-flex; align-items:center; gap:6px;
-  font-size:.8rem; font-weight:800;
-  color:var(--gold);
-  transition:.25s;
+  color:#1687d5;
+  font-size:12px;
+  font-weight:700;
+  margin-top:auto;
+  padding-top:18px;
 }
-.feature-card:hover .card-link{transform:translateX(4px);}
 
 /* =========================================================
    FREE CTA
 ========================================================= */
 .free-cta{
-  padding:50px 0;
-  position:relative;z-index:2;
+  background:
+    radial-gradient(circle at 90% 20%, rgba(70,194,240,.25), transparent 30%),
+    linear-gradient(115deg,#082442,#10588b);
+  padding:65px 25px;
+  color:white;
 }
 .free-cta-inner{
-  display:flex; align-items:center; justify-content:space-between;
-  gap:40px;
-  padding:44px 42px;
-  border-radius:24px;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(255,201,77,.18), transparent 60%),
-    linear-gradient(135deg,rgba(255,201,77,.14),rgba(79,209,197,.14));
-  border:1px solid rgba(255,201,77,.3);
-  position:relative;
-  overflow:hidden;
+  max-width:1150px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:35px;
 }
-.free-cta-inner::before{
-  content:"🎯";
-  position:absolute;
-  font-size:16rem;
-  right:-2rem;
-  bottom:-4rem;
-  opacity:.05;
-  line-height:1;
-}
-.free-cta-inner > div{position:relative;z-index:1;}
-.free-cta-inner .section-label{
-  color:var(--gold);
-  border-color:rgba(255,201,77,.5);
-  background:rgba(0,0,0,.2);
-}
-.free-cta-inner h2{
-  font-size:clamp(1.4rem,2.8vw,2rem);
+.free-cta .section-label.light{color:#62d0ff;}
+.free-cta h2{
+  font-size:31px;
   font-weight:900;
-  letter-spacing:-.02em;
-  margin:14px 0 10px;
+  margin-bottom:10px;
 }
-.free-cta-inner p{
-  font-size:.92rem;
-  color:var(--soft);
-  max-width:520px;
+.free-cta p{
+  color:#d0e2f1;
+  font-size:14px;
+  line-height:1.8;
 }
 .btn-white{
-  display:inline-flex; align-items:center; gap:10px;
-  padding:15px 30px;
-  background:#fff;
-  color:#0b1428;
-  font-weight:800;
-  font-size:.92rem;
-  text-decoration:none;
-  border-radius:14px;
-  transition:.25s;
+  background:white;
+  color:#0a3559;
   white-space:nowrap;
-  position:relative;z-index:1;
-  box-shadow:0 16px 40px rgba(0,0,0,.35);
 }
 .btn-white:hover{
+  background:#bdeaff;
   transform:translateY(-3px);
-  box-shadow:0 22px 50px rgba(0,0,0,.5);
-  color:#0b1428;
 }
 
 /* =========================================================
-   CHALLENGE SECTION
+   CHALLENGE
 ========================================================= */
 .challenge-section{
-  padding:80px 0;
-  position:relative;z-index:2;
-}
-.challenge-inner{
+  max-width:1150px;
+  margin:auto;
+  padding:105px 25px;
   display:grid;
-  grid-template-columns:1.2fr 1fr;
-  gap:60px;
+  grid-template-columns:1.1fr .9fr;
+  gap:45px;
   align-items:center;
 }
-.challenge-content .section-label{margin-bottom:18px;}
 .challenge-content h2{
-  font-size:clamp(1.7rem,3.4vw,2.6rem);
+  color:var(--navy);
+  font-size:clamp(29px,4vw,43px);
+  line-height:1.3;
   font-weight:900;
-  letter-spacing:-.02em;
-  line-height:1.2;
-  margin-bottom:20px;
+  letter-spacing:-1px;
+  margin-bottom:22px;
 }
-.challenge-content h2 span{
-  background:linear-gradient(120deg,var(--gold),var(--coral));
-  -webkit-background-clip:text; background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
+.challenge-content h2 span{color:#1687d5;}
 .challenge-content p{
-  font-size:.95rem;
-  color:var(--soft);
-  line-height:1.9;
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
   margin-bottom:28px;
-  max-width:520px;
 }
-
 .challenge-visual{
-  display:grid; place-items:center;
-  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:300px;
+  background:#f0f7fc;
+  border-radius:25px;
 }
 .challenge-circle{
-  width:min(340px,80vw);
-  aspect-ratio:1/1;
+  width:225px;
+  height:225px;
   border-radius:50%;
-  display:grid;
-  place-items:center;
-  text-align:center;
-  position:relative;
-  background:
-    radial-gradient(circle at 30% 30%, rgba(255,201,77,.3), transparent 60%),
-    radial-gradient(circle at 70% 70%, rgba(79,209,197,.25), transparent 60%),
-    linear-gradient(135deg,rgba(28,44,84,.9),rgba(12,22,44,.98));
-  border:2px solid rgba(255,201,77,.3);
-  box-shadow:
-    0 0 0 14px rgba(255,201,77,.04),
-    0 0 0 30px rgba(255,201,77,.02),
-    0 30px 80px rgba(0,0,0,.5);
-  animation:circlePulse 4s ease-in-out infinite;
-}
-@keyframes circlePulse{
-  0%,100%{box-shadow:0 0 0 14px rgba(255,201,77,.04),0 0 0 30px rgba(255,201,77,.02),0 30px 80px rgba(0,0,0,.5);}
-  50%{box-shadow:0 0 0 18px rgba(255,201,77,.08),0 0 0 40px rgba(255,201,77,.04),0 30px 80px rgba(255,201,77,.2);}
+  background:linear-gradient(145deg,#0c3154,#1687d5);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  box-shadow:0 20px 50px rgba(12,49,84,.22);
 }
 .circle-number{
-  display:block;
-  font-size:5.5rem;
+  font-size:80px;
   font-weight:900;
   line-height:1;
-  background:linear-gradient(135deg,var(--gold),var(--sky));
-  -webkit-background-clip:text; background-clip:text;
-  -webkit-text-fill-color:transparent;
 }
 .circle-text{
-  display:block;
-  font-size:.75rem;
-  letter-spacing:.28em;
-  color:var(--gold);
-  font-weight:800;
-  margin-top:6px;
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:700;
 }
 .circle-icon{
-  display:block;
-  font-size:1.5rem;
-  margin-top:12px;
-  opacity:.7;
+  font-size:23px;
+  margin-top:10px;
 }
 
 /* =========================================================
    ABOUT
 ========================================================= */
 .about-section{
-  padding:80px 0;
-  position:relative;z-index:2;
+  padding:90px 25px;
+  text-align:center;
+  background:#f5f8fc;
 }
 .about-inner{
   max-width:800px;
-  margin:0 auto;
-  text-align:center;
-  padding:50px 40px;
-  background:linear-gradient(165deg,rgba(28,44,84,.5),rgba(12,22,44,.85));
-  border:1px solid var(--line);
-  border-radius:24px;
+  margin:auto;
 }
 .about-inner h2{
-  font-size:clamp(1.5rem,3vw,2.2rem);
-  font-weight:900;
-  letter-spacing:-.02em;
+  color:var(--navy);
+  font-size:clamp(29px,4vw,43px);
   line-height:1.3;
-  margin:14px 0 22px;
+  font-weight:900;
+  letter-spacing:-1px;
+  margin-bottom:25px;
 }
-.about-inner h2 span{
-  background:linear-gradient(120deg,var(--sky),var(--teal));
-  -webkit-background-clip:text; background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
+.about-inner h2 span{color:#1687d5;}
 .about-inner p{
-  font-size:.92rem;
-  color:var(--soft);
-  line-height:1.9;
+  color:#62748a;
+  font-size:14px;
+  line-height:2.1;
   margin-bottom:18px;
   text-align:left;
 }
 .about-bottom{
   display:flex;
   justify-content:center;
-  gap:18px;
-  margin-top:32px;
-  font-size:.72rem;
-  font-weight:800;
-  letter-spacing:.22em;
-  color:var(--gold);
+  gap:15px;
+  margin-top:30px;
+  color:#1687d5;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:2px;
 }
 
 /* =========================================================
    FOOTER
 ========================================================= */
 .footer{
-  padding:60px 0 30px;
-  border-top:1px solid var(--line);
-  position:relative;z-index:2;
-  background:rgba(6,13,28,.6);
+  background:#06192d;
+  color:white;
+  padding:65px 25px 0;
 }
-.footer-grid{
+.footer-inner{
+  max-width:1150px;
+  margin:auto;
   display:grid;
-  grid-template-columns:1.4fr 1fr 1fr;
-  gap:40px;
-  margin-bottom:40px;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:60px;
+  padding-bottom:55px;
 }
 .footer-brand p{
-  font-size:.85rem;
-  color:var(--muted);
-  line-height:1.8;
-  margin-top:14px;
-  max-width:320px;
+  max-width:340px;
+  color:#9eafc0;
+  font-size:12px;
+  line-height:2;
+  margin-top:20px;
 }
 .footer-col h4{
-  font-size:.72rem;
-  font-weight:800;
-  letter-spacing:.2em;
-  color:var(--gold);
-  text-transform:uppercase;
-  margin-bottom:16px;
+  font-size:14px;
+  margin-bottom:8px;
+  color:#61c7f5;
 }
 .footer-col a{
   display:block;
-  font-size:.85rem;
-  color:var(--muted);
-  text-decoration:none;
+  color:#aab9c9;
+  font-size:12px;
   padding:6px 0;
   transition:.2s;
 }
-.footer-col a:hover{color:var(--gold);padding-left:4px;}
-
+.footer-col a:hover{
+  color:white;
+  padding-left:4px;
+}
 .footer-bottom{
-  padding-top:24px;
-  border-top:1px solid var(--line);
+  max-width:1150px;
+  margin:auto;
+  border-top:1px solid rgba(255,255,255,.12);
+  padding:20px 0;
   display:flex;
   justify-content:space-between;
+  gap:15px;
   flex-wrap:wrap;
-  gap:10px;
-  font-size:.75rem;
-  color:var(--muted);
+}
+.footer-bottom p{
+  font-size:11px;
+  color:#8da1b5;
 }
 
 /* =========================================================
    RESPONSIVE
 ========================================================= */
-@media (max-width:900px){
-  .hero-inner{grid-template-columns:1fr;gap:50px;}
-  .hero-visual{max-width:440px;margin:0 auto;width:100%;}
-  .challenge-inner{grid-template-columns:1fr;gap:40px;}
-  .free-cta-inner{flex-direction:column;text-align:center;padding:36px 28px;}
-  .free-cta-inner p{max-width:100%;}
-  .footer-grid{grid-template-columns:1fr 1fr;}
-  .footer-brand{grid-column:1/-1;}
+@media (max-width:1000px){
+  .feature-grid{grid-template-columns:repeat(2,1fr);}
+  .nav-links{gap:15px;}
+  .challenge-section{gap:25px;}
 }
-
-@media (max-width:720px){
-  .nav-links{
-    display:none;
-    position:absolute;
-    top:100%; left:16px; right:16px;
-    flex-direction:column;
-    align-items:stretch;
-    gap:4px;
-    padding:12px;
-    background:rgba(11,20,40,.98);
-    border:1px solid var(--line);
-    border-radius:16px;
-    margin-top:10px;
-    backdrop-filter:blur(20px);
-    box-shadow:0 20px 50px rgba(0,0,0,.5);
-  }
-  .nav-links.open{display:flex;}
-  .nav-links a{padding:12px 16px;}
+@media (max-width:700px){
+  .nav-inner{flex-direction:column;gap:14px;padding:13px 15px;}
+  .nav-links{width:100%;justify-content:center;flex-wrap:wrap;gap:12px 18px;}
+  .nav-links a{font-size:12px;}
+  .nav-links .nav-login{padding:9px 18px;}
   .mobile-toggle{display:block;}
-  .navbar .nav-inner{position:relative;}
-
-  .hero{padding:60px 0 70px;}
-  .hero h1{font-size:clamp(1.7rem,7vw,2.4rem);}
-  .hero-trust{gap:24px;}
-  .trust-item strong{font-size:1.3rem;}
-
-  .notice-inner{flex-direction:column;gap:14px;padding:20px;}
-
+  .hero{min-height:630px;background-position:center;}
+  .hero-inner{padding:75px 22px;}
+  .hero h1{font-size:36px;letter-spacing:-1.2px;}
+  .hero-description{font-size:13px;}
+  .hero-badge{font-size:9px;letter-spacing:.5px;}
+  .hero-trust{gap:25px;margin-top:45px;}
+  .trust-item strong{font-size:22px;}
+  .trust-item span{font-size:10px;}
+  .notice-inner{padding:27px 20px;gap:13px;}
+  .notice-content p{font-size:12px;}
+  .section{padding:75px 18px;}
+  .section-head{margin-bottom:35px;}
+  .section-head h2,
+  .challenge-content h2,
+  .about-inner h2{font-size:30px;}
+  .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .feature-card{padding:18px 14px;min-height:290px;}
+  .feature-card h3{font-size:14px;}
+  .feature-card p{font-size:11px;}
+  .feature-icon{width:44px;height:44px;font-size:21px;}
+  .free-cta{padding:50px 22px;}
+  .free-cta-inner{flex-direction:column;align-items:flex-start;}
+  .free-cta h2{font-size:27px;}
+  .challenge-section{padding:75px 22px;grid-template-columns:1fr;}
+  .challenge-visual{min-height:270px;}
+  .challenge-circle{width:190px;height:190px;}
+  .circle-number{font-size:65px;}
+  .about-section{padding:75px 22px;}
+  .about-inner p{font-size:12px;}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:35px 20px;}
+  .footer-brand{grid-column:1/-1;}
+  .footer-bottom{flex-direction:column;}
+}
+@media (max-width:380px){
+  .hero h1{font-size:30px;}
   .feature-grid{grid-template-columns:1fr;}
-  .section{padding:50px 0;}
-
-  .circle-number{font-size:4rem;}
-  .circle-text{font-size:.65rem;letter-spacing:.2em;}
-
-  .about-inner{padding:36px 24px;}
-  .about-bottom{flex-wrap:wrap;gap:10px;font-size:.65rem;}
-
-  .footer-grid{grid-template-columns:1fr;}
-  .footer-bottom{flex-direction:column;text-align:center;}
-}
-
-@media (max-width:480px){
-  .container{padding:0 16px;}
-  .logo-copy strong{font-size:.85rem;}
-  .logo-copy small{font-size:.55rem;}
-  .floating-chip{display:none;}
-  .hero h1{font-size:1.6rem;}
-  .hero-description{font-size:.9rem;}
-  .btn{padding:13px 22px;font-size:.88rem;}
-  .free-cta-inner{padding:28px 20px;}
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms !important;
-    animation-iteration-count:1 !important;
-    transition-duration:.01ms !important;
-  }
+  .feature-card{min-height:auto;}
+  .hero-trust{gap:16px;}
 }
 </style>
 </head>
 <body>
 
 <!-- =========================================================
-     ANIMATED BACKGROUND
-========================================================= -->
-<div class="bg-layer">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-  <div class="orb orb-4"></div>
-</div>
-
-<!-- =========================================================
      NAVBAR
 ========================================================= -->
 <nav class="navbar">
-  <div class="container nav-inner">
+  <div class="nav-inner">
     <a href="#" class="logo">
       <span class="logo-mark">⚓</span>
       <span class="logo-copy">
@@ -946,66 +690,46 @@ body{
      HERO
 ========================================================= -->
 <header class="hero">
-  <div class="container hero-inner">
-
-    <div class="hero-content">
-      <div class="hero-badge">
-        <span class="status-dot"></span>
-        INDEPENDENT MARITIME ENGLISH PLATFORM
-      </div>
-
-      <h1>
-        Build Your English Skills.<br>
-        <span class="accent">Prepare for Your Future at Sea.</span>
-      </h1>
-
-      <p class="hero-description">
-        ပင်လယ်ပြင်လုပ်ငန်းခွင်အတွက် လိုအပ်သော Maritime English
-        ကျွမ်းကျင်မှုများကို နေရာမရွေး၊ အချိန်မရွေး ကိုယ်တိုင်လေ့လာ
-        လေ့ကျင့်နိုင်မည့် Learning Platform တစ်ခု။
-      </p>
-
-      <div class="hero-buttons">
-        <a href="login.html" class="btn btn-primary">
-          Start Learning <span>→</span>
-        </a>
-        <a href="free.html" class="btn btn-outline">
-          <i class="fas fa-bullseye"></i> Try Free Test
-        </a>
-      </div>
-
-      <div class="hero-trust">
-        <div class="trust-item">
-          <strong>6</strong>
-          <span>Learning Modules</span>
-        </div>
-        <div class="trust-item">
-          <strong>30</strong>
-          <span>Days Challenge</span>
-        </div>
-        <div class="trust-item">
-          <strong>24/7</strong>
-          <span>Self-Study Access</span>
-        </div>
-      </div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="status-dot"></span>
+      INDEPENDENT MARITIME ENGLISH LEARNING PLATFORM
     </div>
 
-    <div class="hero-visual">
-      <div class="compass-card">
-        <div class="compass-center">
-          <span class="anchor">⚓</span>
-          <div class="brand-line">Est. 2026</div>
-          <div class="brand-name">MEPT MASTER ASIA</div>
-        </div>
-      </div>
-      <div class="floating-chip chip-top">
-        <i class="fas fa-file-alt"></i> 6 Modules
-      </div>
-      <div class="floating-chip chip-bottom">
-        <i class="fas fa-trophy"></i> 30-Day Challenge
-      </div>
+    <h1>
+      Build Your English Skills.<br>
+      <span>Prepare for Your Future at Sea.</span>
+    </h1>
+
+    <p class="hero-description">
+      ပင်လယ်ပြင်လုပ်ငန်းခွင်အတွက် လိုအပ်သော Maritime English
+      ကျွမ်းကျင်မှုများကို နေရာမရွေး၊ အချိန်မရွေး ကိုယ်တိုင်လေ့လာ
+      လေ့ကျင့်နိုင်မည့် Learning Platform တစ်ခု။
+    </p>
+
+    <div class="hero-buttons">
+      <a href="login.html" class="btn btn-primary">
+        Start Learning <span>→</span>
+      </a>
+      <a href="free.html" class="btn btn-outline">
+        <i class="fas fa-bullseye"></i> Try Free Test
+      </a>
     </div>
 
+    <div class="hero-trust">
+      <div class="trust-item">
+        <strong>6</strong>
+        <span>Learning Modules</span>
+      </div>
+      <div class="trust-item">
+        <strong>30</strong>
+        <span>Days Challenge</span>
+      </div>
+      <div class="trust-item">
+        <strong>24/7</strong>
+        <span>Self-Study Access</span>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -1013,22 +737,20 @@ body{
      NOTICE
 ========================================================= -->
 <section class="notice">
-  <div class="container">
-    <div class="notice-inner">
-      <div class="notice-icon">ⓘ</div>
-      <div>
-        <span class="notice-label">IMPORTANT INFORMATION</span>
-        <h3>Independent Educational Platform</h3>
-        <p>
-          MEPT Master Asia is an independent educational self-study
-          platform for Maritime English practice and preparation.
-          It is not an examination centre and does not conduct
-          official examinations or issue official certificates.
-          All scores, grades and feedback are practice-only
-          estimates for educational purposes.
-        </p>
-        <a href="#about" class="notice-link">Learn more about this platform →</a>
-      </div>
+  <div class="notice-inner">
+    <div class="notice-icon">ⓘ</div>
+    <div class="notice-content">
+      <span class="notice-label">IMPORTANT INFORMATION</span>
+      <h3>Independent Educational Platform</h3>
+      <p>
+        MEPT Master Asia is an independent educational self-study
+        platform for Maritime English practice and preparation.
+        It is not an examination centre and does not conduct
+        official examinations or issue official certificates.
+        All scores, grades and feedback are practice-only
+        estimates for educational purposes.
+      </p>
+      <a href="#about" class="notice-link">Learn more about this platform →</a>
     </div>
   </div>
 </section>
@@ -1037,87 +759,84 @@ body{
      FEATURES
 ========================================================= -->
 <section id="features" class="section">
-  <div class="container">
+  <div class="section-head">
+    <span class="section-label">LEARNING EXPERIENCE</span>
+    <h2>
+      Everything You Need to<br>
+      <span>Improve Your English Skills.</span>
+    </h2>
+    <p>
+      Explore practical learning resources designed for
+      Maritime English, communication and self-study.
+    </p>
+  </div>
 
-    <div class="section-head">
-      <span class="section-label">LEARNING EXPERIENCE</span>
-      <h2>
-        Everything You Need to<br>
-        <span>Improve Your English Skills.</span>
-      </h2>
-      <p>
-        Explore practical learning resources designed for
-        Maritime English, communication and self-study.
-      </p>
-    </div>
+  <div class="feature-grid">
 
-    <div class="feature-grid">
+    <a href="login.html" class="feature-card">
+      <div class="feature-icon icon-navy">⚓</div>
+      <span class="feature-tag">MARITIME</span>
+      <h3>MEPT Maritime English</h3>
+      <p>Learn maritime vocabulary, SMCP, safety communication and practical English for life at sea.</p>
+      <span class="card-link">Explore Learning →</span>
+    </a>
 
-      <a href="login.html" class="feature-card">
-        <div class="feature-icon icon-navy">⚓</div>
-        <span class="feature-tag">MARITIME</span>
-        <h3>MEPT Maritime English</h3>
-        <p>Learn maritime vocabulary, SMCP, safety communication and practical English for life at sea.</p>
-        <span class="card-link">Explore Learning →</span>
-      </a>
+    <a href="login.html" class="feature-card">
+      <div class="feature-icon icon-blue">📘</div>
+      <span class="feature-tag">FOUNDATION</span>
+      <h3>General English A2</h3>
+      <p>Improve your grammar, vocabulary and everyday English communication skills.</p>
+      <span class="card-link">Explore Learning →</span>
+    </a>
 
-      <a href="login.html" class="feature-card">
-        <div class="feature-icon icon-blue">📘</div>
-        <span class="feature-tag">FOUNDATION</span>
-        <h3>General English A2</h3>
-        <p>Improve your grammar, vocabulary and everyday English communication skills.</p>
-        <span class="card-link">Explore Learning →</span>
-      </a>
+    <a href="login.html" class="feature-card">
+      <div class="feature-icon icon-cyan">🌍</div>
+      <span class="feature-tag">COMMUNICATION</span>
+      <h3>Practical Speaking</h3>
+      <p>Develop confidence when communicating with international crew members and port personnel.</p>
+      <span class="card-link">Explore Learning →</span>
+    </a>
 
-      <a href="login.html" class="feature-card">
-        <div class="feature-icon icon-cyan">🌍</div>
-        <span class="feature-tag">COMMUNICATION</span>
-        <h3>Practical Speaking</h3>
-        <p>Develop confidence when communicating with international crew members and port personnel.</p>
-        <span class="card-link">Explore Learning →</span>
-      </a>
+    <a href="login.html" class="feature-card">
+      <div class="feature-icon icon-orange">🏆</div>
+      <span class="feature-tag">DAILY PRACTICE</span>
+      <h3>30-Day Challenge</h3>
+      <p>Build consistent English learning habits through daily maritime English activities.</p>
+      <span class="card-link">Start Challenge →</span>
+    </a>
 
-      <a href="login.html" class="feature-card">
-        <div class="feature-icon icon-orange">🏆</div>
-        <span class="feature-tag">DAILY PRACTICE</span>
-        <h3>30-Day Challenge</h3>
-        <p>Build consistent English learning habits through daily maritime English activities.</p>
-        <span class="card-link">Start Challenge →</span>
-      </a>
+    <a href="login.html" class="feature-card">
+      <div class="feature-icon icon-purple">🗣️</div>
+      <span class="feature-tag">SPEAKING</span>
+      <h3>Debate Practice</h3>
+      <p>Develop critical thinking and speaking skills through practical maritime discussion topics.</p>
+      <span class="card-link">Explore Topics →</span>
+    </a>
 
-      <a href="login.html" class="feature-card">
-        <div class="feature-icon icon-purple">🗣️</div>
-        <span class="feature-tag">SPEAKING</span>
-        <h3>Debate Practice</h3>
-        <p>Develop critical thinking and speaking skills through practical maritime discussion topics.</p>
-        <span class="card-link">Explore Topics →</span>
-      </a>
+    <a href="login.html" class="feature-card">
+      <div class="feature-icon icon-green">🖼️</div>
+      <span class="feature-tag">VISUAL LEARNING</span>
+      <h3>Picture Description</h3>
+      <p>Practise describing ships, ports, maritime activities and everyday situations in English.</p>
+      <span class="card-link">Start Practice →</span>
+    </a>
 
-      <a href="login.html" class="feature-card">
-        <div class="feature-icon icon-green">🖼️</div>
-        <span class="feature-tag">VISUAL LEARNING</span>
-        <h3>Picture Description</h3>
-        <p>Practise describing ships, ports, maritime activities and everyday situations in English.</p>
-        <span class="card-link">Start Practice →</span>
-      </a>
+    <a href="login.html" class="feature-card">
+      <div class="feature-icon icon-red">🔥</div>
+      <span class="feature-tag">DISCUSSION</span>
+      <h3>Maritime Hot Topics</h3>
+      <p>Explore interesting maritime subjects and improve your ability to express opinions.</p>
+      <span class="card-link">Explore Topics →</span>
+    </a>
 
-      <a href="login.html" class="feature-card">
-        <div class="feature-icon icon-red">🔥</div>
-        <span class="feature-tag">DISCUSSION</span>
-        <h3>Maritime Hot Topics</h3>
-        <p>Explore interesting maritime subjects and improve your ability to express opinions.</p>
-        <span class="card-link">Explore Topics →</span>
-      </a>
+    <a href="free.html" class="feature-card">
+      <div class="feature-icon icon-gold">🎯</div>
+      <span class="feature-tag">FREE ASSESSMENT</span>
+      <h3>Free English Test</h3>
+      <p>Try a free English practice test and discover areas where you can improve.</p>
+      <span class="card-link">Take Free Test →</span>
+    </a>
 
-      <a href="free.html" class="feature-card">
-        <div class="feature-icon icon-gold">🎯</div>
-        <span class="feature-tag">FREE ASSESSMENT</span>
-        <h3>Free English Test</h3>
-        <p>Try a free English practice test and discover areas where you can improve.</p>
-        <span class="card-link">Take Free Test →</span>
-      </a>
-
-    </div>
   </div>
 </section>
 
@@ -1125,17 +844,15 @@ body{
      FREE TEST CTA
 ========================================================= -->
 <section class="free-cta">
-  <div class="container">
-    <div class="free-cta-inner">
-      <div>
-        <span class="section-label light">START YOUR JOURNEY</span>
-        <h2>Discover Your English Level.</h2>
-        <p>Start with a free practice test and take your first step towards better English communication.</p>
-      </div>
-      <a href="free.html" class="btn-white">
-        Take Free Test <span>→</span>
-      </a>
+  <div class="free-cta-inner">
+    <div>
+      <span class="section-label light">START YOUR JOURNEY</span>
+      <h2>Discover Your English Level.</h2>
+      <p>Start with a free practice test and take your first step towards better English communication.</p>
     </div>
+    <a href="free.html" class="btn btn-white">
+      Take Free Test <span>→</span>
+    </a>
   </div>
 </section>
 
@@ -1143,71 +860,67 @@ body{
      CHALLENGE
 ========================================================= -->
 <section id="challenge" class="challenge-section">
-  <div class="container challenge-inner">
 
-    <div class="challenge-content">
-      <span class="section-label">BUILD YOUR DAILY HABIT</span>
-      <h2>
-        30 Days.<br>
-        <span>One Step Closer to Your Goal.</span>
-      </h2>
-      <p>
-        နေ့စဉ် ၁၀ မိနစ်ခန့် အချိန်ပေးပြီး Maritime English
-        ကို ပုံမှန်လေ့ကျင့်ပါ။ တစ်နေ့ချင်းစီ တိုးတက်မှုကို
-        တည်ဆောက်ရင်း ကိုယ့်ရဲ့ English Communication Skills
-        ကို မြှင့်တင်လိုက်ပါ။
-      </p>
-      <a href="login.html" class="btn btn-primary">
-        Join the Challenge <span>→</span>
-      </a>
-    </div>
-
-    <div class="challenge-visual">
-      <div class="challenge-circle">
-        <span class="circle-number">30</span>
-        <span class="circle-text">DAY CHALLENGE</span>
-        <span class="circle-icon">⚓</span>
-      </div>
-    </div>
-
+  <div class="challenge-content">
+    <span class="section-label">BUILD YOUR DAILY HABIT</span>
+    <h2>
+      30 Days.<br>
+      <span>One Step Closer to Your Goal.</span>
+    </h2>
+    <p>
+      နေ့စဉ် ၁၀ မိနစ်ခန့် အချိန်ပေးပြီး Maritime English
+      ကို ပုံမှန်လေ့ကျင့်ပါ။ တစ်နေ့ချင်းစီ တိုးတက်မှုကို
+      တည်ဆောက်ရင်း ကိုယ့်ရဲ့ English Communication Skills
+      ကို မြှင့်တင်လိုက်ပါ။
+    </p>
+    <a href="login.html" class="btn btn-primary">
+      Join the Challenge <span>→</span>
+    </a>
   </div>
+
+  <div class="challenge-visual">
+    <div class="challenge-circle">
+      <span class="circle-number">30</span>
+      <span class="circle-text">DAY CHALLENGE</span>
+      <span class="circle-icon">⚓</span>
+    </div>
+  </div>
+
 </section>
 
 <!-- =========================================================
      ABOUT
 ========================================================= -->
 <section id="about" class="about-section">
-  <div class="container">
-    <div class="about-inner">
-      <span class="section-label">ABOUT THE PLATFORM</span>
-      <h2>
-        Independent Learning.<br>
-        <span>Practical Maritime English.</span>
-      </h2>
-      <p>
-        MEPT Master Asia is an independent Maritime English
-        self-study platform developed to support Myanmar
-        seafarers and learners who want to improve their
-        English communication skills.
-      </p>
-      <p>
-        Our platform provides practical exercises, learning
-        resources and self-assessment activities that learners
-        can access independently, anytime and anywhere.
-      </p>
-      <p>
-        We focus on educational learning and practice.
-        We are not affiliated with any examination authority,
-        maritime regulator or government department.
-      </p>
+  <div class="about-inner">
+    <span class="section-label">ABOUT THE PLATFORM</span>
+    <h2>
+      Independent Learning.<br>
+      <span>Practical Maritime English.</span>
+    </h2>
+    <p>
+      MEPT Master Asia is an independent Maritime English
+      self-study platform developed to support Myanmar
+      seafarers and learners who want to improve their
+      English communication skills.
+    </p>
+    <p>
+      Our platform provides practical exercises, learning
+      resources and self-assessment activities that learners
+      can access independently, anytime and anywhere.
+    </p>
+    <p>
+      We focus on educational learning and practice.
+      We are not affiliated with any examination authority,
+      maritime regulator or government department.
+    </p>
 
-      <div class="about-bottom">
-        <span>LEARN</span>
-        <span>•</span>
-        <span>PRACTISE</span>
-        <span>•</span>
-        <span>IMPROVE</span>
-      </div>
+    <div class="about-bottom">
+      <span>LEARN</span>
+      <span>•</span>
+      <span>PRACTISE</span>
+      <span>•</span>
+      <span>IMPROVE</span>
     </div>
   </div>
 </section>
@@ -1216,44 +929,42 @@ body{
      FOOTER
 ========================================================= -->
 <footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
+  <div class="footer-inner">
 
-      <div class="footer-brand">
-        <a href="#" class="logo">
-          <span class="logo-mark">⚓</span>
-          <span class="logo-copy">
-            <strong>MEPT MASTER ASIA</strong>
-            <small>Maritime English Self-Study</small>
-          </span>
-        </a>
-        <p>
-          An independent educational platform
-          for Maritime English self-study and practice.
-        </p>
-      </div>
-
-      <div class="footer-col">
-        <h4>Explore</h4>
-        <a href="#features">Learning Modules</a>
-        <a href="#challenge">30-Day Challenge</a>
-        <a href="free.html">Free Test</a>
-        <a href="login.html">Login</a>
-      </div>
-
-      <div class="footer-col">
-        <h4>Information</h4>
-        <a href="#about">About Us</a>
-        <a href="#about">Platform Information</a>
-        <a href="#about">Disclaimer</a>
-      </div>
-
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <span class="logo-mark">⚓</span>
+        <span class="logo-copy">
+          <strong>MEPT MASTER ASIA</strong>
+          <small>Maritime English Self-Study</small>
+        </span>
+      </a>
+      <p>
+        An independent educational platform
+        for Maritime English self-study and practice.
+      </p>
     </div>
 
-    <div class="footer-bottom">
-      <p>© 2026 TTNY Team. All rights reserved.</p>
-      <p>Independent Maritime English Self-Study Platform.</p>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="#features">Learning Modules</a>
+      <a href="#challenge">30-Day Challenge</a>
+      <a href="free.html">Free Test</a>
+      <a href="login.html">Login</a>
     </div>
+
+    <div class="footer-col">
+      <h4>Information</h4>
+      <a href="#about">About Us</a>
+      <a href="#about">Platform Information</a>
+      <a href="#about">Disclaimer</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 TTNY Team. All rights reserved.</p>
+    <p>Independent Maritime English Self-Study Platform.</p>
   </div>
 </footer>
 
