@@ -39,7 +39,7 @@
     }
 
     /* ============================================================
-       ANIMATED BACKGROUND — Aurora + Orbs + Grid + Particles
+       ANIMATED BACKGROUND
        ============================================================ */
     .bg-layer {
       position: fixed;
@@ -48,48 +48,19 @@
       pointer-events: none;
       overflow: hidden;
     }
-
     .orb {
       position: absolute;
       border-radius: 50%;
       filter: blur(130px);
       opacity: 0.55;
     }
-    .orb-1 {
-      width: 620px; height: 620px;
-      background: #1d4ed8;
-      top: -240px; left: -200px;
-      animation: orbFloat1 22s ease-in-out infinite;
-    }
-    .orb-2 {
-      width: 560px; height: 560px;
-      background: #0891b2;
-      bottom: -240px; right: -200px;
-      animation: orbFloat2 26s ease-in-out infinite;
-    }
-    .orb-3 {
-      width: 380px; height: 380px;
-      background: #7c3aed;
-      top: 40%; left: 60%;
-      opacity: 0.35;
-      animation: orbFloat3 30s ease-in-out infinite;
-    }
-    .orb-4 {
-      width: 320px; height: 320px;
-      background: #f59e0b;
-      bottom: 20%; left: 10%;
-      opacity: 0.2;
-      animation: orbFloat1 28s ease-in-out infinite reverse;
-    }
+    .orb-1 { width: 620px; height: 620px; background: #1d4ed8; top: -240px; left: -200px; animation: orbFloat1 22s ease-in-out infinite; }
+    .orb-2 { width: 560px; height: 560px; background: #0891b2; bottom: -240px; right: -200px; animation: orbFloat2 26s ease-in-out infinite; }
+    .orb-3 { width: 380px; height: 380px; background: #7c3aed; top: 40%; left: 60%; opacity: 0.35; animation: orbFloat3 30s ease-in-out infinite; }
+    .orb-4 { width: 320px; height: 320px; background: #f59e0b; bottom: 20%; left: 10%; opacity: 0.2; animation: orbFloat1 28s ease-in-out infinite reverse; }
 
-    @keyframes orbFloat1 {
-      0%,100% { transform: translate(0,0) scale(1); }
-      50% { transform: translate(70px, 60px) scale(1.12); }
-    }
-    @keyframes orbFloat2 {
-      0%,100% { transform: translate(0,0) scale(1); }
-      50% { transform: translate(-60px, -70px) scale(1.1); }
-    }
+    @keyframes orbFloat1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(70px, 60px) scale(1.12); } }
+    @keyframes orbFloat2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-60px, -70px) scale(1.1); } }
     @keyframes orbFloat3 {
       0%,100% { transform: translate(0,0) rotate(0); }
       33% { transform: translate(-40px, 50px) rotate(120deg); }
@@ -107,10 +78,7 @@
       mask-image: radial-gradient(ellipse at 50% 20%, #000 25%, transparent 78%);
     }
 
-    .particles {
-      position: absolute;
-      inset: 0;
-    }
+    .particles { position: absolute; inset: 0; }
     .particles span {
       position: absolute;
       width: 3px; height: 3px;
@@ -135,26 +103,6 @@
       padding: 0 22px;
       position: relative;
       z-index: 1;
-    }
-
-    /* ============================================================
-       TEST MODE BANNER
-       ============================================================ */
-    .test-banner {
-      position: relative; z-index: 3;
-      background: linear-gradient(90deg, #f59e0b, #ef4444, #7c3aed, #06b6d4);
-      background-size: 300% 100%;
-      animation: bannerSlide 8s linear infinite;
-      color: #fff;
-      padding: 8px 18px;
-      text-align: center;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-    }
-    @keyframes bannerSlide {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 300% 50%; }
     }
 
     /* ============================================================
@@ -227,6 +175,18 @@
     .btn-icon:hover::before { transform: translateX(100%); }
     .btn-icon:hover { background: rgba(255, 255, 255, 0.15); transform: translateY(-2px); }
 
+    /* Logout button — distinct red style */
+    .btn-icon.btn-logout {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+    .btn-icon.btn-logout:hover {
+      background: rgba(239, 68, 68, 0.3);
+      color: #fff;
+      box-shadow: 0 8px 20px -8px rgba(239, 68, 68, 0.8);
+    }
+
     /* ============================================================
        WELCOME HERO
        ============================================================ */
@@ -272,11 +232,20 @@
       margin-bottom: 16px;
       position: relative; z-index: 1;
     }
+    .welcome-hero .wh-tag.guest {
+      background: rgba(148, 163, 184, 0.14);
+      border-color: rgba(148, 163, 184, 0.35);
+      color: #cbd5e1;
+    }
     .welcome-hero .wh-tag .dot {
       width: 7px; height: 7px; border-radius: 50%;
       background: #22c55e;
       box-shadow: 0 0 10px #22c55e;
       animation: pulse 1.8s ease-in-out infinite;
+    }
+    .welcome-hero .wh-tag.guest .dot {
+      background: #94a3b8;
+      box-shadow: 0 0 10px #94a3b8;
     }
     @keyframes pulse {
       0%,100% { opacity: 1; transform: scale(1); }
@@ -321,6 +290,12 @@
       position: relative; z-index: 1;
       max-width: 720px;
     }
+    .welcome-hero p a {
+      color: #38bdf8;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .welcome-hero p a.green { color: #22c55e; }
 
     /* ============================================================
        QUICK CTA
@@ -454,7 +429,6 @@
       box-shadow: 0 28px 60px -24px rgba(59, 130, 246, 0.6);
     }
 
-    /* Stagger animations */
     .cards-grid > .dash-card:nth-child(1) { animation-delay: 0.1s; }
     .cards-grid > .dash-card:nth-child(2) { animation-delay: 0.18s; }
     .cards-grid > .dash-card:nth-child(3) { animation-delay: 0.26s; }
@@ -467,9 +441,7 @@
       display: inline-block;
       transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
-    .dash-card:hover .dash-card-icon {
-      transform: scale(1.18) rotate(-8deg);
-    }
+    .dash-card:hover .dash-card-icon { transform: scale(1.18) rotate(-8deg); }
     .dash-card h3 {
       font-size: 17px;
       color: #fff;
@@ -522,29 +494,12 @@
     }
     .dash-card-btn span, .dash-card-btn i { position: relative; z-index: 1; }
 
-    /* Color variants */
-    .dash-card-btn.gold {
-      background: linear-gradient(135deg, #f59e0b, #ef4444);
-      box-shadow: 0 10px 24px -10px rgba(245, 158, 11, 0.9);
-    }
-    .dash-card-btn.green {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      box-shadow: 0 10px 24px -10px rgba(34, 197, 94, 0.9);
-    }
-    .dash-card-btn.red {
-      background: linear-gradient(135deg, #ef4444, #dc2626);
-      box-shadow: 0 10px 24px -10px rgba(239, 68, 68, 0.9);
-    }
-    .dash-card-btn.purple {
-      background: linear-gradient(135deg, #7e57c2, #5e35b1);
-      box-shadow: 0 10px 24px -10px rgba(126, 87, 194, 0.9);
-    }
-    .dash-card-btn.cyan {
-      background: linear-gradient(135deg, #06b6d4, #0891b2);
-      box-shadow: 0 10px 24px -10px rgba(6, 182, 212, 0.9);
-    }
+    .dash-card-btn.gold { background: linear-gradient(135deg, #f59e0b, #ef4444); box-shadow: 0 10px 24px -10px rgba(245, 158, 11, 0.9); }
+    .dash-card-btn.green { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 10px 24px -10px rgba(34, 197, 94, 0.9); }
+    .dash-card-btn.red { background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 10px 24px -10px rgba(239, 68, 68, 0.9); }
+    .dash-card-btn.purple { background: linear-gradient(135deg, #7e57c2, #5e35b1); box-shadow: 0 10px 24px -10px rgba(126, 87, 194, 0.9); }
+    .dash-card-btn.cyan { background: linear-gradient(135deg, #06b6d4, #0891b2); box-shadow: 0 10px 24px -10px rgba(6, 182, 212, 0.9); }
 
-    /* Badge */
     .badge-pill {
       position: absolute;
       top: 16px; right: 16px;
@@ -559,10 +514,7 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.3);
       z-index: 2;
     }
-    .badge-pill.hot {
-      background: #f59e0b;
-      animation: badgePulse 2s ease-in-out infinite;
-    }
+    .badge-pill.hot { background: #f59e0b; animation: badgePulse 2s ease-in-out infinite; }
     @keyframes badgePulse {
       0%,100% { box-shadow: 0 4px 12px rgba(245, 158, 11, 0.5); }
       50% { box-shadow: 0 4px 20px rgba(245, 158, 11, 1); }
@@ -570,35 +522,16 @@
     .badge-pill.blue { background: #3b82f6; }
     .badge-pill.cyan { background: #06b6d4; }
 
-    /* Featured variants */
-    .dash-card.featured-challenge {
-      border: 1.5px solid rgba(59, 130, 246, 0.5);
-      background: linear-gradient(145deg, rgba(59, 130, 246, 0.12), rgba(255, 255, 255, 0.04));
-    }
-    .dash-card.featured-hot {
-      border: 1.5px solid rgba(245, 158, 11, 0.5);
-      background: linear-gradient(145deg, rgba(245, 158, 11, 0.1), rgba(255, 255, 255, 0.04));
-    }
-    .dash-card.featured-a2 {
-      border: 1.5px solid rgba(34, 197, 94, 0.45);
-      background: linear-gradient(145deg, rgba(34, 197, 94, 0.1), rgba(255, 255, 255, 0.04));
-    }
-    .dash-card.featured-listening {
-      border: 1.5px solid rgba(6, 182, 212, 0.5);
-      background: linear-gradient(145deg, rgba(6, 182, 212, 0.12), rgba(255, 255, 255, 0.04));
-    }
-    .dash-card.featured-speaking {
-      border: 1.5px solid rgba(239, 68, 68, 0.45);
-      background: linear-gradient(145deg, rgba(239, 68, 68, 0.1), rgba(255, 255, 255, 0.04));
-    }
+    .dash-card.featured-challenge { border: 1.5px solid rgba(59, 130, 246, 0.5); background: linear-gradient(145deg, rgba(59, 130, 246, 0.12), rgba(255, 255, 255, 0.04)); }
+    .dash-card.featured-hot { border: 1.5px solid rgba(245, 158, 11, 0.5); background: linear-gradient(145deg, rgba(245, 158, 11, 0.1), rgba(255, 255, 255, 0.04)); }
+    .dash-card.featured-a2 { border: 1.5px solid rgba(34, 197, 94, 0.45); background: linear-gradient(145deg, rgba(34, 197, 94, 0.1), rgba(255, 255, 255, 0.04)); }
+    .dash-card.featured-listening { border: 1.5px solid rgba(6, 182, 212, 0.5); background: linear-gradient(145deg, rgba(6, 182, 212, 0.12), rgba(255, 255, 255, 0.04)); }
+    .dash-card.featured-speaking { border: 1.5px solid rgba(239, 68, 68, 0.45); background: linear-gradient(145deg, rgba(239, 68, 68, 0.1), rgba(255, 255, 255, 0.04)); }
 
     /* ============================================================
        CHALLENGE PROGRESS
        ============================================================ */
-    .challenge-progress {
-      margin-bottom: 16px;
-      margin-top: 6px;
-    }
+    .challenge-progress { margin-bottom: 16px; margin-top: 6px; }
     .challenge-progress .cp-top {
       display: flex;
       justify-content: space-between;
@@ -662,7 +595,7 @@
     }
 
     /* ============================================================
-       FOOTER (simple — no important notice)
+       FOOTER
        ============================================================ */
     .dash-footer {
       text-align: center;
@@ -677,23 +610,41 @@
       -webkit-text-fill-color: transparent;
       font-weight: 800;
     }
-    .dash-footer .copy {
-      font-size: 11.5px;
-      opacity: 0.75;
-      margin-top: 6px;
+    .dash-footer .copy { font-size: 11.5px; opacity: 0.75; margin-top: 6px; }
+
+    /* ============================================================
+       TOAST NOTIFICATION
+       ============================================================ */
+    .toast {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 18px 50px -12px rgba(6, 182, 212, 0.6);
+      z-index: 9999;
+      opacity: 0;
+      transition: 0.35s ease;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      backdrop-filter: blur(20px);
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast i { color: #22c55e; font-size: 15px; }
 
     /* ============================================================
        KEYFRAMES
        ============================================================ */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(22px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
 
     /* ============================================================
        RESPONSIVE
@@ -737,13 +688,6 @@
 </div>
 
 <!-- ================================================================
-     TEST MODE BANNER
-     ================================================================ -->
-<div class="test-banner">
-  🧪 TEST MODE — Login မလိုအပ်ပါ (Development Preview Only)
-</div>
-
-<!-- ================================================================
      MAIN CONTAINER
      ================================================================ -->
 <div class="container">
@@ -761,22 +705,29 @@
       <a href="free.html" class="btn-icon" title="Free Test">
         <i class="fas fa-bullseye"></i> Free Test
       </a>
-      <a href="login.html" class="btn-icon" title="Login Page">
+
+      <!-- 🔵 NOT LOGGED IN → Show Login -->
+      <a href="login.html" id="loginBtn" class="btn-icon" title="Login Page" style="display:none;">
         <i class="fas fa-sign-in-alt"></i> Login
       </a>
+
+      <!-- 🔴 LOGGED IN → Show Logout -->
+      <button type="button" id="logoutBtn" class="btn-icon btn-logout" title="Logout" style="display:none;" onclick="handleLogout(event)">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
     </div>
   </nav>
 
   <!-- WELCOME HERO -->
   <div class="welcome-hero">
-    <div class="wh-tag">
+    <div class="wh-tag" id="sessionTag">
       <span class="dot"></span>
-      <span>Active Session · Test Mode</span>
+      <span id="sessionLabel">Loading...</span>
     </div>
     <h1>
       Welcome, <span class="accent" id="usernameDisplay">Guest</span> <span class="wave">👋</span>
     </h1>
-    <p>
+    <p id="welcomeText">
       Maritime English လေ့ကျင့်ခန်းများ၊ Mock Tests နှင့် Speaking Practice များကို
       ဆက်လက်လုပ်ဆောင်နိုင်ပါပြီ။ နေ့စဉ် ၁၀ မိနစ် လေ့ကျင့်ဖို့ မမေ့ပါနဲ့။
     </p>
@@ -803,7 +754,6 @@
 
   <div class="cards-grid">
 
-    <!-- BOX 1: 30 Days Challenge -->
     <div class="dash-card featured-challenge">
       <span class="badge-pill blue">CHALLENGE</span>
       <div class="dash-card-icon" style="color:#38bdf8;">🏆</div>
@@ -824,7 +774,6 @@
       </a>
     </div>
 
-    <!-- BOX 2: Debate -->
     <div class="dash-card">
       <div class="dash-card-icon">🗣️</div>
       <h3>Debate</h3>
@@ -834,7 +783,6 @@
       </a>
     </div>
 
-    <!-- BOX 3: Picture Description -->
     <div class="dash-card">
       <div class="dash-card-icon">🖼️</div>
       <h3>Picture Description</h3>
@@ -844,12 +792,10 @@
       </a>
     </div>
 
-    <!-- BOX 4: Hot Topic -->
     <div class="dash-card featured-hot">
       <span class="badge-pill hot">HOT</span>
       <div class="dash-card-icon" style="color:#fbbf24;">🔥</div>
       <h3>Hot Topic</h3>
-      
       <a href="hot.html" class="dash-card-btn gold">
         <span>Read &amp; Learn →</span>
       </a>
@@ -858,7 +804,7 @@
   </div>
 
   <!-- ============================================================
-       LANGUAGE SKILLS (3 boxes — A2 + Listening + Speaking)
+       LANGUAGE SKILLS (3 boxes)
        ============================================================ -->
   <div class="section-head">
     <div class="sh-icon">📚</div>
@@ -868,7 +814,6 @@
 
   <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
 
-    <!-- BOX 5: General English A2 -->
     <div class="dash-card featured-a2">
       <div class="dash-card-icon" style="color:#22c55e;">📘</div>
       <h3>General English A2</h3>
@@ -878,7 +823,6 @@
       </a>
     </div>
 
-    <!-- BOX 6: Listening (NEW) -->
     <div class="dash-card featured-listening">
       <span class="badge-pill cyan">LISTENING</span>
       <div class="dash-card-icon" style="color:#06b6d4;">🎧</div>
@@ -889,7 +833,6 @@
       </a>
     </div>
 
-    <!-- BOX 7: Foreign Language Speaking English -->
     <div class="dash-card featured-speaking">
       <div class="dash-card-icon" style="color:#ef4444;">🌍</div>
       <h3>နိုင်ငံခြားသုံးစကားပြော English</h3>
@@ -901,9 +844,7 @@
 
   </div>
 
-  <!-- ============================================================
-       FOOTER (no important notice)
-       ============================================================ -->
+  <!-- FOOTER -->
   <footer class="dash-footer">
     <b>MEPT Master Hub</b> — Independent Maritime English Self-Study
     <div class="copy">Copyright © 2026 TTNY Team. All rights reserved.</div>
@@ -912,33 +853,157 @@
 </div>
 
 <!-- ================================================================
-     SCRIPT — Username + 30-Day Tracker + Particles
+     TOAST
+     ================================================================ -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toastText"></span>
+</div>
+
+<!-- ================================================================
+     SCRIPT
      ================================================================ -->
 <script>
-  // ================================================================
-  // 👤 USERNAME DISPLAY
-  // ================================================================
-  function loadUsername() {
-    // Try session first
-    let session = null;
-    try { session = JSON.parse(localStorage.getItem('mept_session') || 'null'); } catch (e) {}
-    let username = session?.username;
+  /* ================================================================
+     CONFIG
+     ================================================================ */
+  const SESSION_KEY = 'mept_session';
+  const LOGIN_URL   = 'login.html';
+  const DEBUG       = false;
+  const log = (...a) => { if (DEBUG) console.log('[dash]', ...a); };
 
-    // Fallback keys
-    if (!username) username = localStorage.getItem('mept_user');
-    if (!username) username = localStorage.getItem('mept_username');
-    if (!username) username = localStorage.getItem('username');
-
-    // Default
-    if (!username || username.trim() === '') username = 'Guest';
-
-    const el = document.getElementById('usernameDisplay');
-    if (el) el.textContent = username;
+  /* ================================================================
+     SESSION HELPERS
+     ================================================================ */
+  function getSession() {
+    try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
+    catch (e) { return null; }
   }
 
-  // ================================================================
-  // 🏆 30-DAY CHALLENGE TRACKER
-  // ================================================================
+  function sessionExpired(s) {
+    if (!s || !s.expireAt) return true;
+    const t = Date.parse(s.expireAt);
+    if (isNaN(t)) return true;
+    return Date.now() >= t;
+  }
+
+  function getActiveSession() {
+    const s = getSession();
+    if (!s || !s.username) return null;
+    if (sessionExpired(s)) {
+      // Expired → clean and return null
+      clearAuth();
+      return null;
+    }
+    return s;
+  }
+
+  function clearAuth() {
+    [
+      SESSION_KEY,
+      'isLoggedIn',
+      'currentUser',
+      'mept_last_activity',
+      'mept_last_verify',
+      'mept_user',
+      'mept_username',
+      'username'
+    ].forEach(k => localStorage.removeItem(k));
+    // ⚠️ mept_device_id — NOT cleared (device identity preserved)
+    // ⚠️ mept_challenge_day — NOT cleared (progress preserved)
+  }
+
+  /* ================================================================
+     UI UPDATE — based on session state
+     ================================================================ */
+  function updateUI() {
+    const session    = getActiveSession();
+    const isLoggedIn = !!session;
+
+    const loginBtn    = document.getElementById('loginBtn');
+    const logoutBtn   = document.getElementById('logoutBtn');
+    const nameEl      = document.getElementById('usernameDisplay');
+    const tagEl       = document.getElementById('sessionTag');
+    const labelEl     = document.getElementById('sessionLabel');
+    const welcomeText = document.getElementById('welcomeText');
+
+    // Navbar buttons
+    if (isLoggedIn) {
+      loginBtn.style.display  = 'none';
+      logoutBtn.style.display = 'inline-flex';
+    } else {
+      loginBtn.style.display  = 'inline-flex';
+      logoutBtn.style.display = 'none';
+    }
+
+    // Username
+    nameEl.textContent = isLoggedIn ? session.username : 'Guest';
+
+    // Session tag
+    tagEl.classList.toggle('guest', !isLoggedIn);
+    labelEl.textContent = isLoggedIn
+      ? 'Active Session · Logged In'
+      : 'Guest · Not Logged In';
+
+    // Welcome paragraph
+    if (isLoggedIn) {
+      const expDate = session.expireAt
+        ? new Date(session.expireAt).toLocaleDateString('en-GB', {
+            day: '2-digit', month: 'short', year: 'numeric'
+          })
+        : null;
+      welcomeText.innerHTML =
+        'Maritime English လေ့ကျင့်ခန်းများ၊ Mock Tests နှင့် Speaking Practice များကို ' +
+        'ဆက်လက်လုပ်ဆောင်နိုင်ပါပြီ။ ' +
+        (expDate ? `<br><span style="font-size:12.5px;opacity:0.75;">Key သက်တမ်း: <b>${expDate}</b> အထိ</span>` : '') +
+        '<br>နေ့စဉ် ၁၀ မိနစ် လေ့ကျင့်ဖို့ မမေ့ပါနဲ့။';
+    } else {
+      welcomeText.innerHTML =
+        'Maritime English လေ့ကျင့်ခန်းများ စတင်ရန် ' +
+        '<a href="login.html">Login</a> ဝင်ပါ သို့မဟုတ် ' +
+        '<a href="free.html" class="green">Free Test</a> ကို စမ်းကြည့်ပါ။';
+    }
+
+    log('UI updated — loggedIn =', isLoggedIn);
+  }
+
+  /* ================================================================
+     LOGOUT
+     ================================================================ */
+  function handleLogout(e) {
+    if (e) e.preventDefault();
+    if (!confirm('Logout လုပ်မှာ သေချာပါသလား?')) return;
+
+    clearAuth();
+    showToast('Logout အောင်မြင်ပါသည်...', true);
+
+    setTimeout(() => {
+      window.location.href = LOGIN_URL + '?logout=1';
+    }, 500);
+  }
+
+  /* ================================================================
+     TOAST
+     ================================================================ */
+  function showToast(msg, isLogout) {
+    const toast = document.getElementById('toast');
+    const text  = document.getElementById('toastText');
+    const icon  = toast.querySelector('i');
+    text.textContent = msg;
+    if (isLogout) {
+      icon.className = 'fas fa-sign-out-alt';
+      icon.style.color = '#fca5a5';
+    } else {
+      icon.className = 'fas fa-check-circle';
+      icon.style.color = '#22c55e';
+    }
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+
+  /* ================================================================
+     30-DAY CHALLENGE TRACKER
+     ================================================================ */
   function loadChallengeDay() {
     let day = parseInt(localStorage.getItem('mept_challenge_day') || '1', 10);
     if (isNaN(day) || day < 1) day = 1;
@@ -947,10 +1012,10 @@
   }
 
   function updateChallengeUI(day) {
-    const dayEl = document.getElementById('dayNum');
-    const pctEl = document.getElementById('dayPct');
-    const barEl = document.getElementById('dayProgress');
-    const qcDay = document.getElementById('qcDay');
+    const dayEl  = document.getElementById('dayNum');
+    const pctEl  = document.getElementById('dayPct');
+    const barEl  = document.getElementById('dayProgress');
+    const qcDay  = document.getElementById('qcDay');
     const dotsEl = document.getElementById('dayDots');
 
     if (dayEl) dayEl.textContent = day;
@@ -973,9 +1038,9 @@
     }
   }
 
-  // ================================================================
-  // ✨ PARTICLE ANIMATION
-  // ================================================================
+  /* ================================================================
+     PARTICLES
+     ================================================================ */
   function createParticles() {
     const container = document.getElementById('particles');
     if (!container) return;
@@ -992,13 +1057,21 @@
     }
   }
 
-  // ================================================================
-  // 🚀 INIT
-  // ================================================================
+  /* ================================================================
+     INIT
+     ================================================================ */
   document.addEventListener('DOMContentLoaded', function() {
-    loadUsername();
+    updateUI();
     loadChallengeDay();
     createParticles();
+
+    // Cross-tab sync: if session changes in another tab → refresh
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === SESSION_KEY) {
+        log('session changed in another tab — refreshing UI');
+        updateUI();
+      }
+    });
   });
 </script>
 
